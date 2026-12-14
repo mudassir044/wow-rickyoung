@@ -18,8 +18,21 @@ python3 -m http.server 8000
 
 ## Deploy
 
-Any static host works (Cloud Run, Vercel, Cloudflare Pages, or a folder on mywowhealth.com). No database or backend needed.
-All asset paths are relative, so the page works from a subfolder.
+No database or backend needed. All asset paths are relative, so the page works from a subfolder.
+
+### Google Cloud Run
+
+The `Dockerfile` serves the page with nginx on port 8080. From the repo folder:
+
+```bash
+gcloud run deploy wow-rickyoung --source . --region us-central1 --allow-unauthenticated
+```
+
+Cloud Run builds the Dockerfile for you. When it finishes it prints the live URL.
+
+To use your own domain: Cloud Run > the service > **Manage custom domains** > **Add mapping**, then add the DNS record it shows.
+
+Other hosts (Vercel, Cloudflare Pages) can serve the files as-is and ignore the Dockerfile.
 
 ## Things that update on their own
 
