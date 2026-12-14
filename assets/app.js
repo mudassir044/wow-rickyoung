@@ -6,16 +6,6 @@
     document.querySelectorAll('[data-bind="' + name + '"]').forEach(function (el) { el.textContent = text; });
   }
 
-  // Agent attribution: ?agent=ID (or ?agent_id=ID) is kept for the visit and sent with the form.
-  var params = new URLSearchParams(location.search);
-  var agent = params.get('agent') || params.get('agent_id') || '';
-  try {
-    if (agent) sessionStorage.setItem('wow_agent', agent);
-    else agent = sessionStorage.getItem('wow_agent') || '';
-  } catch (e) {}
-  var agentField = document.getElementById('agent-id');
-  if (agentField) agentField.value = agent;
-
   // Coverage start date: by the 25th, the 1st of next month; after, the 1st of the month after.
   var now = new Date();
   var start = new Date(now.getFullYear(), now.getMonth() + (now.getDate() <= 25 ? 1 : 2), 1);
@@ -100,24 +90,4 @@
       a.replaceWith(box);
     });
   });
-
-  // Quote form
-  var form = document.getElementById('quote-form');
-  if (form) {
-    var msg = document.createElement('p');
-    msg.className = 'form-msg'; msg.setAttribute('role', 'status');
-    form.appendChild(msg);
-    form.addEventListener('submit', function (e) {
-      e.preventDefault();
-      if (!form.checkValidity()) { msg.style.color = '#B42318'; msg.textContent = 'Please fill in your name, mobile phone and ZIP code.'; form.reportValidity(); return; }
-      var endpoint = form.getAttribute('data-endpoint');
-      var body = Object.fromEntries(new FormData(form).entries());
-      body.page = location.href;
-      if (!endpoint) { msg.style.color = '#B42318'; msg.textContent = 'Form endpoint not set yet. Please call 844-969-4325.'; return; }
-      msg.style.color = '#3D3D3D'; msg.textContent = 'Sending...';
-      fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); if (agentField) agentField.value = agent; msg.style.color = '#067647'; msg.textContent = 'Thanks! A licensed agent will reach out with your price during business hours (Mon to Fri, 9am to 5pm ET).'; })
-        .catch(function () { msg.style.color = '#B42318'; msg.textContent = 'Something went wrong. Please call 844-969-4325.'; });
-    });
-  }
 })();
