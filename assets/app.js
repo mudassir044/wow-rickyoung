@@ -116,7 +116,7 @@
       if (!endpoint) { msg.style.color = '#B42318'; msg.textContent = 'Form endpoint not set yet. Please call 844-969-4325.'; return; }
       msg.style.color = '#3D3D3D'; msg.textContent = 'Sending...';
       fetch(endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) })
-        .then(function (r) { if (!r.ok) throw new Error(); form.reset(); if (agentField) agentField.value = agent; msg.style.color = '#067647'; msg.textContent = 'Thanks! A licensed agent will reach out with your price during business hours.'; })
+        .then(function (r) { if (!r.ok) throw new Error(r.status); form.reset(); if (agentField) agentField.value = agent; msg.style.color = '#067647'; msg.textContent = 'Thanks! A licensed agent will reach out with your price during business hours (Mon to Fri, 9am to 5pm ET).'; })
         .catch(function () { msg.style.color = '#B42318'; msg.textContent = 'Something went wrong. Please call 844-969-4325.'; });
     });
   }
