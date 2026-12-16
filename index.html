@@ -18,6 +18,17 @@ body{margin:0}
 @font-face{font-family:Satoshi;src:url(assets/fonts/satoshi-400.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:Satoshi;src:url(assets/fonts/satoshi-500.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:Satoshi;src:url(assets/fonts/satoshi-700.woff2) format("woff2");font-weight:600 700;font-display:swap}
+#terms-modal{width:min(850px,calc(100% - 32px));max-height:calc(100vh - 64px);padding:0;border:0;border-radius:8px;display:none;flex-direction:column;color:#141414;font-size:14px;line-height:1.45}
+#terms-modal[open]{display:flex}
+#terms-modal::backdrop{background:rgba(0,0,0,.5)}
+#terms-modal .tm-head{display:flex;align-items:center;justify-content:space-between;padding:16px 16px 16px 20px;border-bottom:1px solid #E6E6E6}
+#terms-modal h3{margin:0;font-size:20px;font-weight:600}
+#terms-modal .tm-x{background:none;border:0;font-size:32px;line-height:1;cursor:pointer;color:#3D3D3D;padding:0 4px}
+#terms-modal .tm-body{overflow-y:auto;padding:24px 40px}
+#terms-modal .tm-foot{display:flex;justify-content:center;padding:16px;border-top:1px solid #E6E6E6}
+#terms-modal .tm-close{min-height:40px;padding:0 24px;border:0;border-radius:4px;background:#EEEEEE;font:inherit;font-weight:600;cursor:pointer}
+#terms-modal a{color:#784978;word-break:break-word}
+@media (max-width:720px){#terms-modal .tm-body{padding:16px 20px}}
 </style>
 <style>
 html{scroll-behavior:smooth}
@@ -184,7 +195,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <li style="padding: 12px 0; border-bottom: 1px solid #E6E6E6; display: flex; gap: 12px"><span aria-hidden="true">✓</span>Hospital stays</li>
 <li style="padding: 12px 0; border-bottom: 1px solid #E6E6E6; display: flex; gap: 12px"><span aria-hidden="true">✓</span><strong>Major medical, $2,500 max per large claim</strong></li>
 </ul>
-<a href="#price" style="margin-top: auto; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #FB8F3F; color: #141414; text-decoration: none; font-weight: 600">Choose Comprehensive</a>
+<a href="https://www.mywowhealth.com/healthshare-selection?membershipType=COMPREHENSIVE_CARE_H2U_MEMBERSHIP&amp;frequency=MONTHLY&amp;planType=IndividualFamily&amp;noOfChild=1&amp;preventive=1" style="margin-top: auto; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #FB8F3F; color: #141414; text-decoration: none; font-weight: 600">Choose Comprehensive</a>
 </article>
 </div>
 <p style="margin: 14px 0 0; font-size: 14px; color: #3D3D3D">Join today and coverage starts <strong style="color: #141414"><span data-bind="startDate"></span></strong>. Have a chronic condition? Read the <a href="https://www.mywowhealth.com/health-sharing" style="color: #141414; font-weight: 600">pre-existing condition limits</a>.</p>
@@ -346,6 +357,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <div style="display: flex; flex-direction: column; gap: 6px; font-size: 14px; width: 100%">
 <a href="tel:8449694325" style="color: #141414; font-weight: 600">844-969-4325</a>
 <a href="mailto:rickyoung@rickyounginsurance.com" style="color: #141414">rickyoung@rickyounginsurance.com</a>
+<a href="mailto:support@wowhealthplan.com" style="color: #141414">support@wowhealthplan.com</a>
 <span style="color: #5E5E5E">WoW sales hours: 9am to 5pm ET</span>
 </div>
 </div>
@@ -357,10 +369,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <div style="max-width: 1200px; margin: 0 auto; padding: 32px 24px; display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between">
 <a href="https://www.mywowhealth.com" style="color: #141414">WoW Health Solutions LLC</a>
 <a href="https://www.rickyounginsurance.com" style="color: #141414">Rick Young Insurance</a>
-<a href="#" style="color: #141414">Privacy policy</a>
+<button type="button" data-terms="top" style="background: none; border: 0; padding: 0; font: inherit; color: #141414; text-decoration: underline; cursor: pointer">Terms of use</button>
+<button type="button" data-terms="privacy-policy" style="background: none; border: 0; padding: 0; font: inherit; color: #141414; text-decoration: underline; cursor: pointer">Privacy policy</button>
 <span style="flex-basis: 100%">WoW Health memberships are not health insurance. Plus is a direct-pay healthcare membership. Comprehensive adds medical cost sharing, which follows WoW Health membership guidelines, including an Initial Unshareable Amount (IUA), waiting periods and limits on pre-membership conditions. Full guidelines at mywowhealth.com. Member support: 844-969-4325, 24/7.</span>
 </div>
 </footer>
+<dialog id="terms-modal" aria-labelledby="terms-title">
+<div class="tm-head"><h3 id="terms-title">Terms and Conditions</h3><button type="button" class="tm-x" data-close aria-label="Close">&times;</button></div>
+<div class="tm-body" tabindex="0"><p>Loading...</p></div>
+<div class="tm-foot"><button type="button" class="tm-close" data-close>Close</button></div>
+</dialog>
+
 <div class="m-only sticky-wrap">
 <div style="position: sticky; bottom: 0; left: 0; right: 0; background: #FFFFFF; border-top: 1px solid #E6E6E6; padding: 12px 16px; display: flex; gap: 8px; box-shadow: 0 -8px 24px rgba(0,0,0,0.08)">
 <a href="#price" style="flex: 1 1 auto; min-height: 48px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #FB8F3F; color: #141414; text-decoration: none; font-weight: 600">See my price</a>

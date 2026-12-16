@@ -90,4 +90,28 @@
       a.replaceWith(box);
     });
   });
+
+  // Terms and privacy popup (same content as mywowhealth.com footer)
+  var tm = document.getElementById('terms-modal');
+  if (tm && tm.showModal) {
+    var tmBody = tm.querySelector('.tm-body'), loaded = null;
+    function load() {
+      if (!loaded) loaded = fetch('assets/terms.html').then(function (r) { if (!r.ok) throw 0; return r.text(); })
+        .then(function (h) { tmBody.innerHTML = h; })
+        .catch(function () { loaded = null; tmBody.innerHTML = '<p>Could not load. Please read it at <a href="https://www.mywowhealth.com" target="_blank" rel="noopener">mywowhealth.com</a>.</p>'; });
+      return loaded;
+    }
+    document.querySelectorAll('[data-terms]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        var target = b.getAttribute('data-terms');
+        tm.showModal(); tmBody.scrollTop = 0;
+        load().then(function () {
+          var el = target !== 'top' && document.getElementById(target);
+          tmBody.scrollTop = el ? el.getBoundingClientRect().top - tmBody.getBoundingClientRect().top + tmBody.scrollTop - 16 : 0;
+        });
+      });
+    });
+    tm.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { tm.close(); }); });
+    tm.addEventListener('click', function (e) { if (e.target === tm) tm.close(); });
+  }
 })();
