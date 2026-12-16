@@ -65,29 +65,6 @@ body{margin:0}
 .ds-check{width:32px;height:32px;border-radius:50%;background:#FB8F3F;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
 @media (max-width:720px){.ds-band{padding:56px 0}.ds-fade{background:rgba(255,255,255,.88)}.ds-form{flex-wrap:wrap}.ds-q{flex:1 1 100%}.ds-zip{flex:1}.ds-notice{display:flex;gap:10px;align-items:flex-start;padding:12px 20px;background:#F5EFF5;border-bottom:1px solid #E9DDE9;font-size:14px;line-height:1.45;color:#3D3D3D}.ds-notice strong{color:#141414}.ds-notice svg{flex:none;margin-top:1px}
 .ds-note-top{flex-direction:column;align-items:flex-start}.ds-row{padding:12px 16px}.ds-av{display:none}.ds-price b{font-size:16px}.ds-price span{font-size:12px}}
-#terms-modal .pe-intro{font-size:15px;color:#3D3D3D;margin:0 0 16px}
-#terms-modal .pe-sec{border:1px solid #E6E6E6;border-radius:16px;padding:18px 20px;margin:0 0 14px;background:#fff}
-#terms-modal .pe-warn{background:#FFF8F2;border-color:#F6D9C2}
-#terms-modal .pe-head{display:flex;align-items:center;gap:10px;margin-bottom:10px}
-#terms-modal .pe-head h4{margin:0;font-family:'Crimson Pro',Georgia,serif;font-weight:600;font-size:22px}
-#terms-modal .pe-ic{width:32px;height:32px;border-radius:50%;background:#F5EFF5;color:#784978;display:flex;align-items:center;justify-content:center;font-size:16px;flex:none}
-#terms-modal .pe-warn .pe-ic{background:#FDEFE5;color:#C2610F}
-#terms-modal .pe-sec p{margin:0 0 10px;font-size:15px}
-#terms-modal .pe-label{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:.06em;color:#5E5E5E;margin:6px 0 8px}
-#terms-modal .pe-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:10px}
-#terms-modal .pe-steps div{background:#F6F7F8;border-radius:12px;padding:10px 12px}
-#terms-modal .pe-steps div:last-child{background:#F5EFF5}
-#terms-modal .pe-steps span{display:block;font-size:12px;color:#5E5E5E}
-#terms-modal .pe-steps b{font-size:18px}
-#terms-modal .pe-small{font-size:13px!important;color:#5E5E5E}
-#terms-modal .pe-good{background:#E7F4EC;border-radius:12px;padding:10px 14px;font-size:14px;color:#1F5A37}
-#terms-modal .pe-list{margin:0;padding-left:18px;font-size:15px}
-#terms-modal .pe-list li{margin:0 0 6px}
-#terms-modal .pe-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
-#terms-modal .pe-chips span{background:#fff;border:1px solid #F6D9C2;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:600}
-#terms-modal .pe-foot{font-size:13px;color:#5E5E5E;margin:4px 0 0}
-#terms-modal.pre .tm-body{background:#FAFAFA}
-@media (max-width:720px){#terms-modal .pe-steps{grid-template-columns:repeat(2,1fr)}}
 </style>
 <style>
 html{scroll-behavior:smooth}
@@ -419,12 +396,26 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 </div>
 </footer>
 <template id="pre-tpl">
-<p class="pe-intro">Pre-existing conditions do not stop you from joining. Some needs have waiting periods and sharing limits. Here is what to know, in plain words.</p>
-<section class="pe-sec"><div class="pe-head"><span class="pe-ic" aria-hidden="true">&#9719;</span><h4>Pre-existing conditions</h4></div><p>A condition is <strong>pre-existing</strong> if you were treated, diagnosed, took medication or had symptoms for it in the <strong>24 months before</strong> your start date. You can still join.</p><div class="pe-label">Most we share for those conditions, per year</div><div class="pe-steps"><div><span>Year 1</span><b>$0</b></div><div><span>Year 2</span><b>$25,000</b></div><div><span>Year 3</span><b>$50,000</b></div><div><span>Year 4+</span><b>$125,000</b></div></div><p class="pe-small">Conditions that start after you join are not pre-existing and are not subject to these limits.</p><div class="pe-good"><strong>Good news:</strong> high blood pressure, high cholesterol and diabetes (Type 1 and 2) do not count as pre-existing, if there was no hospital stay for them in the last 12 months and they are managed with medication or diet.</div></section>
-<section class="pe-sec"><div class="pe-head"><span class="pe-ic" aria-hidden="true">&#9825;</span><h4>Pregnancy and maternity</h4></div><ul class="pe-list"><li>A pregnancy counts as one need. You pay the <strong>$2,500 IUA once</strong> for the whole thing.</li><li><strong>6-month wait</strong> before maternity requests can be shared.</li><li>Pregnancies that began before your start date are not eligible.</li><li>Prenatal, delivery, postnatal care and miscarriage can be shared.</li><li>Midwife costs can be shared up to <strong>$7,000</strong>.</li></ul></section>
-<section class="pe-sec"><div class="pe-head"><span class="pe-ic" aria-hidden="true">&#9672;</span><h4>Good to know</h4></div><ul class="pe-list"><li><strong>Age:</strong> for members under 65. At 65, members move to Medicare or another option.</li><li><strong>Everyday care</strong> like office visits and regular meds is paid by you directly, at member prices. Sharing is for big needs like a hospital stay, ER visit or pregnancy, after the IUA.</li></ul></section>
-<section class="pe-sec pe-warn"><div class="pe-head"><span class="pe-ic" aria-hidden="true">&#9888;</span><h4>Tobacco users</h4></div><ul class="pe-list"><li><strong>$50 surcharge</strong> if you used tobacco in the last 12 months. This includes vapes, hookah, chew and smoked cannabis.</li><li>Tobacco-free for over 12 months? The surcharge can be removed with a note from your doctor.</li><li>If you used tobacco in the last 15 years, sharing is limited to <strong>$50,000 each</strong> for:</li></ul><div class="pe-chips"><span>Stroke</span><span>Tobacco-related cancer</span><span>Heart conditions</span><span>COPD</span></div></section>
-<p class="pe-foot">Full details are on page 16 of the <a href="https://www.mywowhealth.com/assets/tenant-assets/files/healthshare-guidelines-2026.pdf" target="_blank" rel="noopener">member guidelines</a>. Questions? Call 844-969-4325, 24/7.</p>
+<h4>Pre-existing medical conditions</h4>
+<p>Membership is not denied based on pre-existing medical conditions. Sharing for those conditions has some limits, to keep things fair for all members. A pre-existing medical condition is any condition for which a member has received medical treatment, been diagnosed, taken medication or had symptoms within the 24 months before the membership start date.</p>
+<p>During the first year of membership, medical expenses related to pre-existing conditions are not eligible for sharing. After one year of continuous membership, they become eligible on a limited basis: up to $25,000 in the second year, $50,000 in the third year, and up to $125,000 per year from the fourth year on.</p>
+<p>Medical conditions that first arise after the membership start date are not pre-existing and are not subject to these limits.</p>
+<p>Some common conditions, such as high blood pressure, high cholesterol and diabetes (Type 1 and Type 2), are not treated as pre-existing, as long as there was no hospital stay for the condition in the 12 months before enrolling and it is managed with medication or diet, in line with the sharing guidelines.</p>
+<p>See page 16 of the <a href="https://www.mywowhealth.com/assets/tenant-assets/files/healthshare-guidelines-2026.pdf" target="_blank" rel="noopener">member guidelines</a> for details.</p>
+<h4>Pregnancy and maternity</h4>
+<p>Pregnancy is treated as one "need," so the member pays the Initial Unshareable Amount (IUA) of $2,500 for the whole maternity. Conception before the membership start date is not eligible for sharing.</p>
+<p>Eligible maternity expenses may include miscarriage, prenatal care, postnatal care and delivery. Maternity sharing requests are not eligible during the first six months of membership, with the conception date confirmed by medical records. Misstating the conception date may lead to membership being revoked.</p>
+<h4>Midwifery services</h4>
+<p>Costs for legally practicing midwifery are eligible for sharing, capped at $7,000. Some midwifery services may not qualify.</p>
+<h4>Age limit</h4>
+<p>Comprehensive is available to members under 65. At their 65th birthday, members are no longer eligible and are encouraged to enroll in Medicare or another option.</p>
+<h4>Everyday care</h4>
+<p>Cost sharing does not pay for routine care like office visits and maintenance medications. Members pay directly for everyday care with our network of providers. For a large medical need like a hospital stay, ER visit or pregnancy, cost sharing pays bills beyond the IUA.</p>
+<h4>Tobacco surcharge</h4>
+<p>There is a $50 surcharge for tobacco users. A tobacco user is a member who used any tobacco product one or more times in the past 12 months. This includes cigarettes, cigars, chewing tobacco, snuff, pipe tobacco and anything inhaled through a vape, hookah or similar device. Smoked cannabis counts as tobacco for this surcharge.</p>
+<p>If a member has not used tobacco for over 12 months, the surcharge may be removed with supporting documents from their treating licensed medical provider. Even when the surcharge is removed, the sharing limits below still apply.</p>
+<p>For current or past tobacco users who used tobacco within the past 15 years, medical cost sharing is limited to $50,000 for each of these four disease categories:</p>
+<ul><li>Stroke</li><li>Tobacco-related cancer</li><li>Heart conditions</li><li>Chronic obstructive pulmonary disease (COPD)</li></ul>
 </template>
 <dialog id="terms-modal" aria-labelledby="terms-title">
 <div class="tm-head"><h3 id="terms-title">Terms and Conditions</h3><button type="button" class="tm-x" data-close aria-label="Close">&times;</button></div>
@@ -462,6 +453,6 @@ window.WOW_DATA = { personas: [
       { q: 'Does this work with an HSA?', a: "WoW Health isn't a high-deductible health plan, so on its own it doesn't make you eligible to put money in an HSA. Ask your agent if you plan to pair it with one." }
     ] };
 </script>
-<script src="assets/app.js?v=12" defer></script>
+<script src="assets/app.js?v=11" defer></script>
 </body>
 </html>
