@@ -52,11 +52,12 @@ body{margin:0}
 .ds-price{text-align:right;flex:none}
 .ds-price b{display:block;font-size:18px}
 .ds-price span{font-size:13px;color:#2E7D4F;font-weight:600}
-.ds-foot{padding:12px 20px;border-top:1px solid #EFEFEF;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:14px;color:#5E5E5E}
+.ds-foot{padding:14px 20px;border-top:1px solid #EFEFEF;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:14px;color:#5E5E5E}
+.ds-foot>span:last-child{white-space:nowrap}
 .ds-more{background:none;border:0;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer;color:#141414;padding:0}
 .ds-msg{padding:16px 20px;border-top:1px solid #EFEFEF;color:#3D3D3D;font-size:15px}
 .ds-note-top{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.ds-disc{margin:12px 0 0;padding-top:10px;border-top:1px solid rgba(20,20,20,.1);font-size:13px;color:#5E5E5E}
+.ds-disc{margin:12px 4px 0;max-width:720px;font-size:13px;color:#5E5E5E}
 .ds-cta-btn{flex:none;min-height:46px;padding:0 22px;border-radius:999px;background:#FB8F3F;color:#141414;font-weight:700;display:flex;align-items:center;text-decoration:none}
 .ds-note{display:flex;gap:14px;align-items:flex-start;padding:16px 20px;background:#FDEFE5}
 .ds-check{width:32px;height:32px;border-radius:50%;background:#FB8F3F;display:flex;align-items:center;justify-content:center;flex:none;font-weight:700}
@@ -274,8 +275,9 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <button type="submit" class="ds-btn">Search</button>
 </form>
 <div id="ds-results" aria-live="polite"></div>
-<div class="ds-note"><div class="ds-check" aria-hidden="true">&#10003;</div><div style="flex:1;min-width:0"><div class="ds-note-top"><div><div style="font-weight: 700">Get 50% back on these visits</div><div style="font-size: 14px; color: #3D3D3D">Members get 50% back, up to $150 a visit, on 2 in-person specialist visits a year.</div></div><a href="#plans" class="ds-cta-btn">See memberships</a></div><p class="ds-disc">Don't see your doctor? Go anyway. There's no network. You can see any licensed doctor, listed here or not, and still get your 50% back.</p></div></div></div>
+<div class="ds-foot"><span>Cash price at the visit. Members get 50% back, up to $150, on 2 specialist visits a year. <a href="#plans" style="font-weight: 600; color: #141414">See memberships</a></span><span id="ds-more-slot"></span></div>
 </div>
+<p class="ds-disc">Don't see your doctor? Go anyway. There's no network, so any licensed doctor counts, listed here or not.</p>
 </div>
 </section><section style="background: #FFFFFF; color: #141414; border-top: 1px solid #E6E6E6">
 <div style="max-width: 1200px; margin: 0 auto; padding: 88px 24px">
@@ -453,6 +455,6 @@ window.WOW_DATA = { personas: [
       { q: 'Does this work with an HSA?', a: "WoW Health isn't a high-deductible health plan, so on its own it doesn't make you eligible to put money in an HSA. Ask your agent if you plan to pair it with one." }
     ] };
 </script>
-<script src="assets/app.js?v=8" defer></script>
+<script src="assets/app.js?v=9" defer></script>
 </body>
 </html>

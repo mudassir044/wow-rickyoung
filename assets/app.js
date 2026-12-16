@@ -121,7 +121,7 @@
   // Doctor search
   var dsForm = document.getElementById('ds-form');
   if (dsForm) {
-    var dsQ = document.getElementById('ds-q'), dsZip = document.getElementById('ds-zip'), dsOut = document.getElementById('ds-results');
+    var dsQ = document.getElementById('ds-q'), dsZip = document.getElementById('ds-zip'), dsOut = document.getElementById('ds-results'), slot = document.getElementById('ds-more-slot');
     var API = 'https://api.unifywellbenefits.com/elasticSearch/quickSearch';
     var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
     var money = function (n) { return '$' + n.toFixed(2); };
@@ -140,12 +140,13 @@
           html += '<div class="ds-row"><div class="ds-av" aria-hidden="true">' + esc(ini) + '</div><div style="flex:1;min-width:0"><div style="font-weight:600">' + esc(name) + '</div><div style="font-size:14px;color:#5E5E5E">' + esc(d.specialities || '') + (d.distance && dsZip.value ? ' &middot; ' + esc(d.distance.toLowerCase()) : '') + '</div></div>' +
             (isFinite(price) ? '<div class="ds-price"><b>' + money(price) + '</b><span>You get ' + money(Math.min(price / 2, 150)) + ' back</span></div>' : '') + '</div>';
         });
-        html += '<div class="ds-foot"><span>Cash price you pay at the visit. Showing ' + (showAll ? list.length : Math.min(4, list.length)) + ' of ' + list.length + (dsZip.value ? ' near ' + esc(dsZip.value) : '') + '.</span>' + (list.length > 4 ? '<button type="button" class="ds-more">' + (showAll ? 'Show fewer' : 'Show all ' + list.length) + '</button>' : '') + '</div>';
       }
       dsOut.innerHTML = html;
+      slot.innerHTML = list.length > 4 ? '<button type="button" class="ds-more">' + (showAll ? 'Show fewer' : 'Show all ' + list.length) + '</button>' : '';
     }
     function run() {
       var q = dsQ.value.trim(), zip = dsZip.value.trim();
+      slot.innerHTML = '';
       if (q.length < 2) { dsOut.innerHTML = ''; return; }
       if (zip && !/^\d{5}$/.test(zip)) { dsOut.innerHTML = '<div class="ds-msg">Enter a 5-digit ZIP code.</div>'; return; }
       var id = ++seq, url = API + '?searchText=' + encodeURIComponent(q) + '&searchField=specialties' + (zip ? '&zipCode=' + zip : '');
@@ -163,7 +164,7 @@
     dsForm.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); run(); });
     dsQ.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 350); });
     dsZip.addEventListener('input', function () { dsZip.value = dsZip.value.replace(/\D/g, '').slice(0, 5); if (dsZip.value.length === 5 || !dsZip.value) { clearTimeout(timer); timer = setTimeout(run, 350); } });
-    dsOut.addEventListener('click', function (e) {
+    dsForm.parentNode.addEventListener('click', function (e) {
       var c = e.target.closest('.ds-chip');
       if (c) { dsQ.value = c.getAttribute('data-spec'); clearTimeout(timer); run(); return; }
       if (e.target.closest('.ds-more')) { showAll = !showAll; var chips = dsOut.querySelectorAll('.ds-chip'); render(last, [].map.call(chips, function (x) { return x.getAttribute('data-spec'); }), dsQ.value.trim()); }
