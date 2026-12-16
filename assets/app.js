@@ -33,6 +33,7 @@
     bind('plusPrice', t.plus);
     bind('plusSuffix', '/month');
     bind('compPrice', t.comp);
+    bind('compTotal', t.compTotal);
     var cl = document.querySelector('[data-comp-link]');
     if (cl) cl.href = 'https://www.mywowhealth.com/healthshare-selection?membershipType=COMPREHENSIVE_CARE_H2U_MEMBERSHIP&frequency=MONTHLY&planType=' + t.planType + '&noOfChild=' + t.kids + '&preventive=1';
     tHost.querySelectorAll('button').forEach(function (b, i) { b.setAttribute('aria-pressed', String(i === state.tier)); });
