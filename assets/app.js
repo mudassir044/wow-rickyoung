@@ -106,14 +106,14 @@
     var tmTitle = document.getElementById('terms-title'), preTpl = document.getElementById('pre-tpl');
     document.querySelectorAll('[data-pre]').forEach(function (b) {
       b.addEventListener('click', function () {
-        loaded = null; tmTitle.textContent = 'Pre-existing conditions and limits';
+        loaded = null; tm.classList.add('pre'); tmTitle.textContent = 'Before you join Comprehensive';
         tmBody.innerHTML = preTpl.innerHTML; tm.showModal(); tmBody.scrollTop = 0;
       });
     });
     document.querySelectorAll('[data-terms]').forEach(function (b) {
       b.addEventListener('click', function () {
         var target = b.getAttribute('data-terms');
-        tmTitle.textContent = 'Terms and Conditions';
+        tm.classList.remove('pre'); tmTitle.textContent = 'Terms and Conditions';
         tm.showModal(); tmBody.scrollTop = 0;
         load().then(function () {
           var el = target !== 'top' && document.getElementById(target);
