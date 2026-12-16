@@ -195,7 +195,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible{ou
 <li style="padding: 12px 0; border-bottom: 1px solid #E6E6E6; display: flex; gap: 12px"><span aria-hidden="true">✓</span>Hospital stays</li>
 <li style="padding: 12px 0; border-bottom: 1px solid #E6E6E6; display: flex; gap: 12px"><span aria-hidden="true">✓</span><strong>Major medical, $2,500 max per large claim</strong></li>
 </ul>
-<a href="https://www.mywowhealth.com/healthshare-selection?membershipType=COMPREHENSIVE_CARE_H2U_MEMBERSHIP&amp;frequency=MONTHLY&amp;planType=IndividualFamily&amp;noOfChild=1&amp;preventive=1" style="margin-top: auto; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #FB8F3F; color: #141414; text-decoration: none; font-weight: 600">Choose Comprehensive</a>
+<a data-comp-link href="https://www.mywowhealth.com/healthshare-selection?membershipType=COMPREHENSIVE_CARE_H2U_MEMBERSHIP&amp;frequency=MONTHLY&amp;planType=IndividualFamily&amp;noOfChild=1&amp;preventive=1" style="margin-top: auto; min-height: 52px; display: flex; align-items: center; justify-content: center; border-radius: 999px; background: #FB8F3F; color: #141414; text-decoration: none; font-weight: 600">Choose Comprehensive</a>
 </article>
 </div>
 <p style="margin: 14px 0 0; font-size: 14px; color: #3D3D3D">Join today and coverage starts <strong style="color: #141414"><span data-bind="startDate"></span></strong>. Have a chronic condition? Read the <a href="https://www.mywowhealth.com/health-sharing" style="color: #141414; font-weight: 600">pre-existing condition limits</a>.</p>
@@ -396,10 +396,10 @@ window.WOW_DATA = { personas: [
       { label: 'Employer', pain: 'You want to take care of your team without a huge group plan.', fit: 'A group quote', why: 'Plus or Comprehensive for your whole team.', scenario: 'Your crew sees a doctor from the job site instead of losing half a day at urgent care.', cta: 'Get a group quote' },
       { label: 'Between plans', pain: 'You need something solid until your next job or Medicare.', fit: 'Comprehensive', why: 'Care now and protection for the big stuff.', scenario: 'Retired at 60? Keep your generics at $0 and your big-bill risk capped until Medicare starts.', cta: 'See my price' }
     ], tiers: [
-      { label: 'Individual', plus: '$54.99', comp: '$319.99' },
-      { label: '+ Spouse', plus: '$69.99', comp: '$559.99' },
-      { label: '+ Children', plus: '$69.99', comp: '$559.99' },
-      { label: '+ Family', plus: '$89.99', comp: '$714.99' }
+      { label: 'Individual', planType: 'Individual', kids: 0, plus: '$54.99', comp: '$319.99' },
+      { label: '+ Spouse', planType: 'IndividualSpouse', kids: 0, plus: '$69.99', comp: '$559.99' },
+      { label: '+ Children', planType: 'IndividualChildren', kids: 1, plus: '$69.99', comp: '$559.99' },
+      { label: '+ Family', planType: 'IndividualFamily', kids: 1, plus: '$89.99', comp: '$714.99' }
     ], faqs: [
       { q: 'Is this insurance?', a: "No. Plus is a direct-pay healthcare membership. Comprehensive adds medical cost sharing for big medical events. Neither one is health insurance." },
       { q: 'What about pre-existing conditions?', a: "Conditions you had in the 24 months before joining have a waiting period on Comprehensive sharing: $0 in year one, up to $25,000 in year two, $50,000 in year three, and $125,000 per 12 months after that. High blood pressure, high cholesterol and diabetes don't count if they're controlled and you weren't hospitalized for them in the last 12 months." },
