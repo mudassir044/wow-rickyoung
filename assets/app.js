@@ -117,4 +117,56 @@
     tm.querySelectorAll('[data-close]').forEach(function (b) { b.addEventListener('click', function () { tm.close(); }); });
     tm.addEventListener('click', function (e) { if (e.target === tm) tm.close(); });
   }
+
+  // Doctor search
+  var dsForm = document.getElementById('ds-form');
+  if (dsForm) {
+    var dsQ = document.getElementById('ds-q'), dsZip = document.getElementById('ds-zip'), dsOut = document.getElementById('ds-results');
+    var API = 'https://api.unifywellbenefits.com/elasticSearch/quickSearch';
+    var esc = function (t) { return String(t == null ? '' : t).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+    var money = function (n) { return '$' + n.toFixed(2); };
+    var seq = 0, timer, showAll = false, last = [];
+    function render(list, specs, q) {
+      var html = '';
+      if (specs.length) html += '<div class="ds-chips"><span style="font-size:13px;color:#5E5E5E">Specialties</span>' + specs.slice(0, 6).map(function (s) {
+        return '<button type="button" class="ds-chip" data-spec="' + esc(s) + '" aria-pressed="' + (s.toLowerCase() === q.toLowerCase()) + '">' + esc(s) + '</button>';
+      }).join('') + '</div>';
+      if (!list.length) {
+        html += '<div class="ds-msg">' + (specs.length ? 'Pick a specialty above to see doctors.' : 'No doctors found for "' + esc(q) + '". Try a specialty like Dermatology or Cardiology.') + '</div>';
+      } else {
+        (showAll ? list : list.slice(0, 4)).forEach(function (d) {
+          var price = parseFloat(d.price), name = d.name + (d.credentialCode ? ', ' + d.credentialCode : '');
+          var ini = d.name.split(/\s+/).slice(0, 2).map(function (w) { return w.charAt(0); }).join('').toUpperCase();
+          html += '<div class="ds-row"><div class="ds-av" aria-hidden="true">' + esc(ini) + '</div><div style="flex:1;min-width:0"><div style="font-weight:600">' + esc(name) + '</div><div style="font-size:14px;color:#5E5E5E">' + esc(d.specialities || '') + (d.distance && dsZip.value ? ' &middot; ' + esc(d.distance.toLowerCase()) : '') + '</div></div>' +
+            (isFinite(price) ? '<div class="ds-price"><b>' + money(price) + '</b><span>You get ' + money(Math.min(price / 2, 150)) + ' back</span></div>' : '') + '</div>';
+        });
+        html += '<div class="ds-foot"><span>Cash price you pay at the visit. Showing ' + (showAll ? list.length : Math.min(4, list.length)) + ' of ' + list.length + (dsZip.value ? ' near ' + esc(dsZip.value) : '') + '.</span>' + (list.length > 4 ? '<button type="button" class="ds-more">' + (showAll ? 'Show fewer' : 'Show all ' + list.length) + '</button>' : '') + '</div>';
+      }
+      dsOut.innerHTML = html;
+    }
+    function run() {
+      var q = dsQ.value.trim(), zip = dsZip.value.trim();
+      if (q.length < 2) { dsOut.innerHTML = ''; return; }
+      if (zip && !/^\d{5}$/.test(zip)) { dsOut.innerHTML = '<div class="ds-msg">Enter a 5-digit ZIP code.</div>'; return; }
+      var id = ++seq, url = API + '?searchText=' + encodeURIComponent(q) + '&searchField=specialties' + (zip ? '&zipCode=' + zip : '');
+      dsOut.innerHTML = '<div class="ds-msg">Searching...</div>';
+      fetch(url).then(function (r) { if (!r.ok) throw 0; return r.json(); }).then(function (j) {
+        if (id !== seq) return;
+        var data = (j && j.data) || [];
+        last = data.filter(function (d) { return d.type === 'Provider'; });
+        var specs = data.filter(function (d) { return d.type !== 'Provider'; }).map(function (d) { return d.name; });
+        showAll = false; render(last, specs, q);
+      }).catch(function () {
+        if (id === seq) dsOut.innerHTML = '<div class="ds-msg">Search is not available right now. Call 844-969-4325 and we will look it up for you.</div>';
+      });
+    }
+    dsForm.addEventListener('submit', function (e) { e.preventDefault(); clearTimeout(timer); run(); });
+    dsQ.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 350); });
+    dsZip.addEventListener('input', function () { dsZip.value = dsZip.value.replace(/\D/g, '').slice(0, 5); if (dsZip.value.length === 5 || !dsZip.value) { clearTimeout(timer); timer = setTimeout(run, 350); } });
+    dsOut.addEventListener('click', function (e) {
+      var c = e.target.closest('.ds-chip');
+      if (c) { dsQ.value = c.getAttribute('data-spec'); clearTimeout(timer); run(); return; }
+      if (e.target.closest('.ds-more')) { showAll = !showAll; var chips = dsOut.querySelectorAll('.ds-chip'); render(last, [].map.call(chips, function (x) { return x.getAttribute('data-spec'); }), dsQ.value.trim()); }
+    });
+  }
 })();
