@@ -104,9 +104,17 @@
         .catch(function () { loaded = null; tmBody.innerHTML = '<p>Could not load. Please read it at <a href="https://www.mywowhealth.com" target="_blank" rel="noopener">mywowhealth.com</a>.</p>'; });
       return loaded;
     }
+    var tmTitle = document.getElementById('terms-title'), preTpl = document.getElementById('pre-tpl');
+    document.querySelectorAll('[data-pre]').forEach(function (b) {
+      b.addEventListener('click', function () {
+        loaded = null; tmTitle.textContent = 'Pre-existing conditions and limits';
+        tmBody.innerHTML = preTpl.innerHTML; tm.showModal(); tmBody.scrollTop = 0;
+      });
+    });
     document.querySelectorAll('[data-terms]').forEach(function (b) {
       b.addEventListener('click', function () {
         var target = b.getAttribute('data-terms');
+        tmTitle.textContent = 'Terms and Conditions';
         tm.showModal(); tmBody.scrollTop = 0;
         load().then(function () {
           var el = target !== 'top' && document.getElementById(target);
